@@ -1,11 +1,9 @@
 const app = require("./app");
 const connectDB = require("./src/config/database");
-const seedProducts = require("./src/seeds/products");
 
 async function startServer() {
   try {
     await connectDB();
-    await seedProducts();
 
     app.listen(process.env.PORT, () => {
       console.log("Server started");
